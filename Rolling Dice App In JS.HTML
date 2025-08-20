@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+    <head>
+       <style>
+        h1{
+            color: #f5faff;
+            text-shadow: 4px 4px 3px rgb(100, 172, 255)
+        }
+        
+         #dice{
+            font-size: 300px;
+            color: rgb(255, 255, 255);
+         }
+         body{
+            text-align: center;
+            background-color:rgb(0, 0, 0)
+           
+         }
+         #dice:hover{
+              cursor: pointer;
+         }
+       
+    </style>
+    </head>
+    <body>
+        <h1>Click the dice to roll</h1>
+	<div id="dice" onclick="startstop()"</div>
+        <script>
+            var dice = document.getElementById("dice");
+            var diceimage = ['&#9856;', '&#9857;', '&#9858;', '&#9859;', '&#9860;', '&#9861;' ]
+            var stopped = true
+            function change()
+            {
+                var rand  = Math.floor(Math.random () * 6 )
+                dice.innerHTML = diceimage [rand]
+            }
+            function startstop()
+            {
+                 if(stopped) {
+                 stopped = false
+                 intervel = setInterval(change,100)
+            }
+            else {
+                clearInterval(intervel)
+                stopped = true
+            }
+            }
+            window.onload = function(){
+                var dice = document.getElementById("dice")
+                
+                
+                startstop()
+            };
+
+        </script>
+    </body>
+</html>
